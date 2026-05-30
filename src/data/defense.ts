@@ -1,0 +1,156 @@
+import type { DefenseLayer } from '../types';
+
+export const defenseLayers: DefenseLayer[] = [
+    {
+        id: 'people',
+        name: 'People',
+        icon: 'Users',
+        color: '#38BDF8',
+        description:
+            'Security is fundamentally a human problem. Building a security-aware culture through training, clear policies, and accountability is the foundation of any effective defense program.',
+        controls: [
+            'Security awareness training (annual + phishing simulations)',
+            'Role-based security training for developers and admins',
+            'Insider threat program and employee monitoring policies',
+            'Clear security policies and acceptable use policies',
+            'Security champions program in engineering teams',
+            'Background checks and personnel vetting',
+        ],
+        frameworks: ['NIST CSF PR.AT', 'ISO 27001 A.7', 'NIST SP 800-50'],
+        nistFunction: 'Protect',
+    },
+    {
+        id: 'process',
+        name: 'Process',
+        icon: 'GitMerge',
+        color: '#22C55E',
+        description:
+            'Documented, repeatable security processes ensure consistent protection regardless of individual expertise. Processes translate policies into operational actions.',
+        controls: [
+            'Incident response plan (IRP) with tested runbooks',
+            'Change management and configuration control',
+            'Vulnerability management and patching SLAs',
+            'Access management and identity lifecycle management',
+            'Third-party / supply chain risk management',
+            'Business continuity and disaster recovery planning',
+        ],
+        frameworks: ['NIST CSF', 'ISO 27001', 'ITIL Security Management', 'SOC 2 Type II'],
+        nistFunction: 'Identify',
+    },
+    {
+        id: 'technology',
+        name: 'Technology',
+        icon: 'Cpu',
+        color: '#F59E0B',
+        description:
+            'Technical controls implement the security architecture through layered defenses across network, endpoint, application, and data layers using a defense-in-depth philosophy.',
+        controls: [
+            'Next-Gen Firewall (NGFW) and network segmentation',
+            'Endpoint Detection and Response (EDR)',
+            'Multi-factor authentication (MFA/FIDO2)',
+            'Web Application Firewall (WAF)',
+            'Email security gateway (anti-phishing, sandboxing)',
+            'Data Loss Prevention (DLP)',
+            'Encryption at rest and in transit (TLS 1.3)',
+            'Vulnerability scanner (Nessus, Qualys)',
+        ],
+        frameworks: ['NIST CSF PR.PT', 'CIS Controls', 'Zero Trust Architecture (NIST SP 800-207)'],
+        nistFunction: 'Protect',
+    },
+    {
+        id: 'monitoring',
+        name: 'Monitoring',
+        icon: 'Eye',
+        color: '#A78BFA',
+        description:
+            'Continuous monitoring provides visibility into threats before they become breaches. Detection is impossible without comprehensive logging, alerting, and threat intelligence integration.',
+        controls: [
+            'SIEM platform (Splunk, Microsoft Sentinel)',
+            'Security Operations Center (SOC) 24/7 coverage',
+            'Threat hunting using MITRE ATT&CK framework',
+            'User and Entity Behavior Analytics (UEBA)',
+            'Network Detection and Response (NDR)',
+            'Threat intelligence platform (TIP) integration',
+            'Cloud Security Posture Management (CSPM)',
+            'Full packet capture and NetFlow analysis',
+        ],
+        frameworks: ['NIST CSF DE', 'SOC Visibility Triad', 'MITRE D3FEND'],
+        nistFunction: 'Detect',
+    },
+    {
+        id: 'response',
+        name: 'Response',
+        icon: 'Siren',
+        color: '#EF4444',
+        description:
+            'When incidents occur, a structured response minimizes damage, preserves evidence, and enables rapid recovery. Speed and coordination are critical during the first 24 hours.',
+        controls: [
+            'Incident Response Team (IRT) with defined roles',
+            'Automated SOAR playbooks for common attack types',
+            'Digital forensics capability (memory, disk, network)',
+            'Legal and communications pre-approved protocols',
+            'Regulatory notification procedures (GDPR 72-hour)',
+            'Ransom negotiation and payment decision framework',
+            'Threat containment and eradication procedures',
+        ],
+        frameworks: ['NIST SP 800-61r2', 'SANS PICERL', 'FIRST CSIRT Services Framework'],
+        nistFunction: 'Respond',
+    },
+    {
+        id: 'recovery',
+        name: 'Recovery',
+        icon: 'RefreshCw',
+        color: '#34D399',
+        description:
+            'Full recovery from an incident requires tested backup systems, validated restoration procedures, and lessons-learned integration to prevent recurrence.',
+        controls: [
+            'Offline, immutable backup systems (3-2-1-1-0 rule)',
+            'Regular backup integrity testing and restoration drills',
+            'Business continuity plan with RTO/RPO objectives',
+            'Cyber insurance policy with incident coverage',
+            'Post-incident review and lessons-learned integration',
+            'Resilient architecture with redundant systems',
+            'Clean room rebuild procedures for compromised systems',
+        ],
+        frameworks: ['NIST CSF RC', 'ISO 22301 Business Continuity', 'NIST SP 800-34'],
+        nistFunction: 'Recover',
+    },
+];
+
+export const nistFunctions = [
+    {
+        id: 'identify',
+        name: 'Identify',
+        color: '#38BDF8',
+        description: 'Understand your assets, risks, and governance to set the foundation for cybersecurity.',
+        categories: ['Asset Management', 'Risk Assessment', 'Governance', 'Supply Chain Risk'],
+    },
+    {
+        id: 'protect',
+        name: 'Protect',
+        color: '#22C55E',
+        description: 'Implement safeguards to limit cybersecurity incident impact.',
+        categories: ['Access Control', 'Awareness Training', 'Data Security', 'Protective Technology'],
+    },
+    {
+        id: 'detect',
+        name: 'Detect',
+        color: '#F59E0B',
+        description: 'Identify the occurrence of cybersecurity events in a timely manner.',
+        categories: ['Anomalies & Events', 'Continuous Monitoring', 'Detection Processes'],
+    },
+    {
+        id: 'respond',
+        name: 'Respond',
+        color: '#EF4444',
+        description: 'Take action regarding a detected cybersecurity incident.',
+        categories: ['Response Planning', 'Communications', 'Analysis', 'Mitigation'],
+    },
+    {
+        id: 'recover',
+        name: 'Recover',
+        color: '#A78BFA',
+        description: 'Maintain plans for resilience and restore capabilities impaired by incidents.',
+        categories: ['Recovery Planning', 'Improvements', 'Communications'],
+    },
+];
